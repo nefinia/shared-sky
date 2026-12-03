@@ -10,6 +10,23 @@
 </script>
 <!-- Tally: cookieless visit counts on our own server, shown on sofiagallego.com/stats -->
 <script defer src="https://sofiagallego.com/tally/tally.js" data-app="shared-sky"></script>
+<script>
+/* Tally events: what people open and use, as anonymous counts. Never a place, a search or coordinates. */
+(function(){
+  var M={mMirror:"view:mirror",mLand:"view:land3d",mFocus:"view:figure",mSky:"view:sky",bArrive:"arrive:lookup",bArriveHow:"arrive:how",
+    bHelp:"help",guideGo:"guide:go",tPlay:"play",tNight:"play:tonight",bNow:"time:now",bBack:"time:step",bFwd:"time:step",
+    bSave:"save:image",bLocate:"locate",bPick:"pick:map",bFull:"fullscreen",bLayersToggle:"layers"};
+  function t(n){try{window.__tally&&window.__tally.track(n)}catch(e){}}
+  document.addEventListener("click",function(e){
+    var el=e.target&&e.target.closest&&e.target.closest("a[href],button");if(!el)return;
+    if(el.tagName==="A"){var h=el.getAttribute("href")||"";
+      t(/shared-sky\.pdf/.test(h)?"link:paper":/github\.com/.test(h)?"link:source":/sofiagallego\.com/.test(h)?"link:author":"link:other");return}
+    if(M[el.id])return t(M[el.id]);
+    if(el.classList.contains("bubble")&&el.dataset.focus)t("bubble:"+el.dataset.focus)
+  },true);
+  document.addEventListener("change",function(e){var el=e.target;if(el&&el.id==="culture"&&el.value)t("culture:"+el.value)},true);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
